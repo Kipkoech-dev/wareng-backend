@@ -118,12 +118,12 @@ def mpesa_callback(request):
             for item in items:
                 if item.get("Name") == "MpesaReceiptNumber":
                     receipt = item.get("Value")
-            booking.payment_status = "PAID"
+            booking.payment_status = "paid"
             booking.mpesa_receipt = receipt
             booking.save()
             print(f"Booking {booking.id} marked PAID, receipt {receipt}")
         else:
-            booking.payment_status = "FAILED"
+            booking.payment_status = "failed"
             booking.save()
             print(f"Booking {booking.id} marked FAILED, code {result_code}")
     except Exception as e:
