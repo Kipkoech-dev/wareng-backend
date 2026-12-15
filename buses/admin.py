@@ -27,7 +27,7 @@ class BookingAdmin(admin.ModelAdmin):
         'mpesa_receipt',
     )
     list_filter = ('payment_status', 'bus', 'booking_date')
-    search_fields = ('passenger_name', 'passenger_phone', 'id_number', 'mpesa_code')
+    search_fields = ('passenger_name', 'passenger_phone', 'mpesa_receipt')
     ordering = ('-booking_date',)
 
     def get_car(self, obj):
