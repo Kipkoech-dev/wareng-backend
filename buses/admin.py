@@ -22,7 +22,7 @@ class BookingAdmin(admin.ModelAdmin):
         'seat_numbers',
         'total_amount',
         'payment_status',
-        'mpesa_code',
+        'mpesa_receipt',
     )
     list_filter = ('payment_status', 'bus', 'booking_date')
     search_fields = ('passenger_name', 'passenger_phone', 'id_number', 'mpesa_code')
