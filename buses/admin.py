@@ -18,6 +18,8 @@ class BookingAdmin(admin.ModelAdmin):
         'passenger_phone',
         'get_car',
         'get_route',
+        'boarding_point',
+        'dropoff_point',
         'get_departure',
         'seat_numbers',
         'total_amount',
