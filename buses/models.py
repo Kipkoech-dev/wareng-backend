@@ -33,8 +33,10 @@ class Booking(models.Model):
     mpesa_receipt = models.CharField(max_length=50, blank=True, null=True)
     checkout_request_id = models.CharField(max_length=100, blank=True, null=True)
 
-    def __str__(self):
-        return f"{self.passenger_name} - {self.passenger_phone}"
+def _str_(self):
+    car = self.bus.bus_name if self.bus else "No Car"
+    route = f"{self.bus.source} → {self.bus.destination}" if self.bus else ""
+    return f"{self.passenger_name} - {self.passenger_phone} | {car} | {route} | Seat {self.seat_numbers}"
 
 
 
