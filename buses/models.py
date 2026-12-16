@@ -39,5 +39,12 @@ def _str_(self):
     return f"{self.passenger_name} - {self.passenger_phone} | {car} | {route} | Seat {self.seat_numbers}"
 
 
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 
+@receiver(post_delete, sender=Booking)
+def return_seat_on_delete(sender, instance, **kwargs):
+    bus = instance.bus
+    bus.available_seats = min(bus.total_seats, bus.available_seats + instance.seats_booked)
+    bus.save()
 

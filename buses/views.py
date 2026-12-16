@@ -47,13 +47,6 @@ class BookingViewSet(viewsets.ModelViewSet):
         bus.available_seats = max(0, bus.available_seats - booking.seats_booked)
         bus.save()
 
-
-    def perform_destroy(self, instance):
-        bus = instance.bus
-        bus.available_seats = min(bus.total_seats, bus.available_seats + instance.seats_booked)
-        bus.save()
-        super().perform_destroy(instance)
-
     @action(detail=True, methods=['post'], permission_classes=[AllowAny])
     def pay(self, request, pk=None):
         booking = self.get_object()
